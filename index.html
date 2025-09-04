@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Be Strong - Marmitas Fitness</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #0b2e1a;
+      color: #fff;
+    }
+
+    header {
+      background: #0a2616;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      display: flex;
+      align-items: center;
+      font-size: 1.8rem;
+      color: #d4af37;
+    }
+
+    header h1 img {
+      width: 50px;
+      height: 50px;
+      margin-right: 10px;
+      border-radius: 50%;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav ul li a:hover {
+      color: #d4af37;
+    }
+
+    section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    /* Cardápio */
+    .cardapio {
+      background-color: #0e3820;
+    }
+
+    .cardapio h2 {
+      color: #d4af37;
+      margin-bottom: 30px;
+      font-size: 2rem;
+    }
+
+    .pratos {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .prato {
+      background-color: #121212;
+      border-radius: 20px;
+      overflow: hidden;
+      width: 280px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease;
+    }
+
+    .prato:hover {
+      transform: scale(1.05);
+    }
+
+    .prato img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .descricao {
+      padding: 20px;
+      background: #1a1a1a;
+      color: #b38e2e;
+    }
+
+    .descricao h3 {
+      margin-bottom: 10px;
+      color: #d4af37;
+    }
+
+    .descricao p {
+      margin: 5px 0;
+    }
+
+    .descricao a {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: #d4af37;
+      color: #121212;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: bold;
+    }
+
+    .descricao a:hover {
+      background: #b38e2e;
+      color: #fff;
+    }
+
+    /* Promoção */
+    .promocao {
+      background: linear-gradient(135deg, #1c1c1c, #2b2b2b);
+      padding: 50px 20px;
+      text-align: center;
+      border-top: 3px solid #d4af37;
+      border-bottom: 3px solid #d4af37;
+    }
+
+    .promocao h2 {
+      color: #d4af37;
+      font-size: 2rem;
+      margin-bottom: 30px;
+    }
+
+    .promo-card {
+      background: #121212;
+      border: 2px solid #d4af37;
+      border-radius: 15px;
+      padding: 25px;
+      margin: 20px auto;
+      max-width: 600px;
+      color: #e0e0e0;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .promo-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+    }
+
+    .promo-card h3 {
+      color: #d4af37;
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+    }
+
+    .btn-promo {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 25px;
+      background: #d4af37;
+      color: #121212;
+      font-weight: bold;
+      border-radius: 25px;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+
+    .btn-promo:hover {
+      background: #b38e2e;
+      color: #fff;
+    }
+
+    /* Alimentação e Performance */
+    .alimentacao {
+      background-color: #121212;
+      padding: 50px 20px;
+      border-top: 3px solid #d4af37;
+      border-bottom: 3px solid #d4af37;
+    }
+
+    .alimentacao h2 {
+      color: #d4af37;
+      margin-bottom: 30px;
+      font-size: 2rem;
+      text-align: center;
+    }
+
+    .alimentacao .conteudo {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: left;
+      color: #e0e0e0;
+    }
+
+    .alimentacao h3 {
+      color: #d4af37;
+      margin-top: 25px;
+      font-size: 1.3rem;
+    }
+
+    .alimentacao p {
+      margin: 10px 0;
+      line-height: 1.6;
+    }
+
+    .alimentacao ul {
+      list-style: none;
+      padding: 0;
+      margin: 15px 0;
+    }
+
+    .alimentacao ul li {
+      margin: 8px 0;
+      color: #b38e2e;
+      font-weight: bold;
+    }
+
+    /* Quem Somos */
+    .quem-somos {
+      background: #0a2616;
+      padding: 60px 20px;
+      border-top: 3px solid #d4af37;
+    }
+
+    .quem-somos h2 {
+      color: #d4af37;
+      margin-bottom: 30px;
+      font-size: 2rem;
+    }
+
+    .quem-somos p {
+      max-width: 900px;
+      margin: 10px auto;
+      line-height: 1.6;
+      color: #e0e0e0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><img src="images/strong.jpeg" alt="Logo"> Be Strong</h1>
+    <nav>
+      <ul>
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#promocao">Promoção</a></li>
+        <li><a href="#alimentacao">Alimentação & Performance</a></li>
+        <li><a href="#quem-somos">Quem Somos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Cardápio -->
+  <section id="cardapio" class="cardapio">
+    <h2>Nosso Cardápio</h2>
+    <div class="pratos">
+      <div class="prato">
+        <img src="images/frango.jpeg" alt="Frango Grelhado">
+        <div class="descricao">
+          <h3>Frango Grelhado</h3>
+          <p>Batata doce e cenoura ralada</p>
+          <p>400g | 500g | 600g</p>
+          <a href="https://wa.me/351913755737?text=Quero+pedir+Frango+Grelhado" target="_blank">Pedir já</a>
+        </div>
+      </div>
+      <div class="prato">
+        <img src="images/carbonara.jpeg" alt="Carbonara Fit">
+        <div class="descricao">
+          <h3>Carbonara Fit</h3>
+          <p>Versão leve e saudável</p>
+          <p>400g | 500g | 600g</p>
+          <a href="https://wa.me/351913755737?text=Quero+pedir+Carbonara+Fit" target="_blank">Pedir já</a>
+        </div>
+      </div>
+      <div class="prato">
+        <img src="images/pure.jpeg" alt="Purê de Batata com Frango">
+        <div class="descricao">
+          <h3>Purê de Batata com Frango</h3>
+          <p>Clássico nutritivo</p>
+          <p>400g | 500g | 600g</p>
+          <a href="https://wa.me/351913755737?text=Quero+pedir+Purê+de+Batata+com+Frango" target="_blank">Pedir já</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promoção -->
+  <section id="promocao" class="promocao">
+    <h2>🔥 Promoções Especiais</h2>
+    
+    <div class="promo-card">
+      <h3>Combo Semana Fit</h3>
+      <p>Peça 5 marmitas e ganhe <strong>10% de desconto</strong> + entrega grátis em Guimarães.</p>
+      <a href="https://wa.me/351913755737?text=Olá,+gostaria+de+aproveitar+a+promoção+Combo+Semana+Fit!" target="_blank" class="btn-promo">Aproveitar Agora</a>
+    </div>
+
+    <div class="promo-card">
+      <h3>Marmita Premium</h3>
+      <p>Na compra de 3 marmitas de 600g, receba 1 sobremesa fit de cortesia 🍫.</p>
+      <a href="https://wa.me/351913755737?text=Olá,+quero+saber+mais+sobre+a+Promoção+Marmita+Premium!" target="_blank" class="btn-promo">Quero essa Oferta</a>
+    </div>
+  </section>
+
+  <!-- Alimentação e Performance -->
+  <section id="alimentacao" class="alimentacao">
+    <h2>Alimentação e Performance</h2>
+    
+    <div class="conteudo">
+      <h3>🍔 O impacto da má alimentação</h3>
+      <p>Hoje, a rotina corrida leva milhões de pessoas a optarem pelo fast food como solução rápida. O problema é que, segundo a <strong>Organização Mundial da Saúde (OMS)</strong>, o consumo frequente de alimentos ultraprocessados aumenta em até <strong>51% o risco de obesidade</strong> e está diretamente ligado a doenças cardiovasculares e diabetes tipo 2.</p>
+      <p>Estudos da <strong>Harvard School of Public Health</strong> também apontam que uma dieta rica em fast foods reduz os níveis de energia e prejudica a concentração, resultando em queda de performance no trabalho e nos treinos.</p>
+
+      <h3>🥗 Como uma boa nutrição transforma sua vida</h3>
+      <p>Por outro lado, pesquisas publicadas no <strong>British Journal of Sports Medicine</strong> mostram que uma alimentação equilibrada:</p>
+      <ul>
+        <li>⚡ Aumenta a disposição diária em até <strong>30%</strong></li>
+        <li>😴 Melhora a qualidade do sono e a recuperação muscular</li>
+        <li>❤️ Reduz drasticamente o risco de doenças crônicas</li>
+        <li>💪 Eleva a performance esportiva e cognitiva</li>
+      </ul>
+      <p>Em outras palavras: <strong>sua energia, seu corpo e sua mente são um reflexo direto do que você come</strong>.</p>
+
+      <h3>💪 A solução Be Strong</h3>
+      <p>Foi exatamente pensando nisso que criamos a <strong>Be Strong</strong>: unir <strong>sabor e saúde</strong> em marmitas práticas, nutritivas e ricas em proteína. Aqui você não precisa escolher entre comer bem e ter praticidade — nós fazemos essa parte por você.</p>
+      <p>E o melhor: acreditamos que juntos somos mais fortes. Cada cliente é parte da nossa <strong>comunidade Be Strong</strong>, uma família que compartilha o mesmo objetivo: viver com mais energia, saúde e performance.</p>
+      <p><strong>Be Strong – porque força começa no prato, mas se multiplica quando estamos juntos.</strong></p>
+    </div>
+  </section>
+
+  <!-- Quem Somos -->
+  <section id="quem-somos" class="quem-somos">
+    <h2>Quem Somos Nós</h2>
+    <p>Olá, eu sou o Igor, e junto com minha esposa criamos a <strong>Be Strong</strong>. Assim como você, temos uma vida corrida: trabalho, casa, filhos e ainda a paixão pelo esporte. Sabemos o quanto é difícil manter uma alimentação equilibrada em meio a tanta correria.</p>
+    <p>Foi justamente por viver essa realidade que entendemos a importância de oferecer refeições práticas, saudáveis e saborosas. Muitas vezes, caímos na armadilha do fast food, mas sabemos que alta performance está diretamente ligada a uma boa nutrição.</p>
+    <p>Com a <strong>Be Strong</strong>, queremos ser seu aliado no dia a dia, ajudando você a conquistar mais energia, saúde e qualidade de vida sem abrir mão do sabor. Porque juntos, conseguimos atingir objetivos maiores.</p>
+  </section>
+</body>
+</html>
